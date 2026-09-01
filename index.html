@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reality Check</title>
+<meta name="description" content="A weekend planning app for iPhone. See what's coming, how full it feels, and where there's room to breathe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap">
+<style>
+/* ── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:        #FAFAF8;
+  --bg-2:      #F2EDE5;
+  --surface:   #FFFFFF;
+  --ink:       #1A1A17;
+  --ink-2:     #5C5C57;
+  --ink-3:     #9A9A94;
+  --accent:    #B5825A;
+  --sage:      #7A8C75;
+  --border:    #E2DDD5;
+  --border-2:  #EDE9E2;
+
+  --f-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --f-body:    'DM Sans', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:       #1A1A17;
+    --bg-2:     #242420;
+    --surface:  #2C2C28;
+    --ink:      #F0EFE9;
+    --ink-2:    #9A9A94;
+    --ink-3:    #5C5C57;
+    --accent:   #C9A07E;
+    --sage:     #8FA389;
+    --border:   #333330;
+    --border-2: #2A2A27;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:       #1A1A17;
+  --bg-2:     #242420;
+  --surface:  #2C2C28;
+  --ink:      #F0EFE9;
+  --ink-2:    #9A9A94;
+  --ink-3:    #5C5C57;
+  --accent:   #C9A07E;
+  --sage:     #8FA389;
+  --border:   #333330;
+  --border-2: #2A2A27;
+}
+
+:root[data-theme="light"] {
+  --bg:        #FAFAF8;
+  --bg-2:      #F2EDE5;
+  --surface:   #FFFFFF;
+  --ink:       #1A1A17;
+  --ink-2:     #5C5C57;
+  --ink-3:     #9A9A94;
+  --accent:    #B5825A;
+  --sage:      #7A8C75;
+  --border:    #E2DDD5;
+  --border-2:  #EDE9E2;
+}
+
+/* ── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ── NAV ────────────────────────────────────────────────── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-2);
+  padding: 0 48px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--f-display);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bg);
+  background: var(--ink);
+  border-radius: 100px;
+  padding: 8px 18px;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: opacity 0.15s;
+}
+.nav-cta:hover { opacity: 0.72; }
+
+/* ── HERO ───────────────────────────────────────────────── */
+.hero {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 96px 48px 80px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 80px;
+  align-items: center;
+  min-height: calc(100vh - 56px);
+}
+
+.hero-text { max-width: 520px; }
+
+.eyebrow {
+  font-family: var(--f-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-family: var(--f-display);
+  font-size: clamp(54px, 6vw, 80px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 28px;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 17px;
+  line-height: 1.68;
+  color: var(--ink-2);
+  max-width: 43ch;
+  margin-bottom: 44px;
+}
+
+.store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  border-radius: 13px;
+  padding: 11px 20px 11px 16px;
+  transition: opacity 0.15s;
+}
+.store-btn:hover { opacity: 0.75; }
+
+.store-btn-apple {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--bg);
+  font-family: -apple-system, sans-serif;
+}
+
+.store-btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.store-btn-label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  opacity: 0.7;
+}
+
+.store-btn-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+/* ── PHONE MOCKUP ───────────────────────────────────────── */
+/* Always light — mirrors the app's fixed-light DS */
+.phone {
+  width: 280px;
+  height: 572px;
+  border: 1.5px solid #D8D3CC;
+  border-radius: 46px;
+  background: #FAFAF8;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 40px 80px rgba(0,0,0,0.11),
+    0 4px 16px rgba(0,0,0,0.07);
+  flex-shrink: 0;
+}
+
+.ph-notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 28px;
+  background: #1A1A17;
+  border-radius: 100px;
+  z-index: 10;
+}
+
+.ph-screen {
+  position: absolute;
+  inset: 0;
+  padding: 52px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  color: #1A1A17;
+  background: #FAFAF8;
+}
+
+.ph-nav {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+  color: #1A1A17;
+}
+
+/* status card */
+.ph-card {
+  background: #FFF;
+  border: 1.5px solid #B5825A;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.ph-pill {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #7A8C75;
+  background: rgba(122,140,117,0.11);
+  border: 1px solid rgba(122,140,117,0.22);
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin-bottom: 7px;
+}
+
+.ph-headline {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1A1A17;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.ph-sub {
+  font-size: 10px;
+  color: #9B9B97;
+  margin-bottom: 10px;
+}
+
+.ph-event {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ph-event:last-child { margin-bottom: 0; }
+
+.ph-bar {
+  width: 3px;
+  height: 30px;
+  border-radius: 2px;
+  background: #B5825A;
+  flex-shrink: 0;
+}
+
+.ph-event-name {
+  font-size: 10px;
+  font-weight: 500;
+  color: #1A1A17;
+  line-height: 1.25;
+}
+
+.ph-event-time {
+  font-size: 9px;
+  color: #9B9B97;
+}
+
+/* upcoming list */
+.ph-section {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6B6B67;
+  margin-bottom: 8px;
+}
+
+.ph-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #EDEBE6;
+}
+
+.ph-row:last-child { border-bottom: none; }
+
+.ph-date {
+  width: 28px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.ph-month {
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #B5825A;
+  line-height: 1.2;
+}
+
+.ph-day-n {
+  font-size: 15px;
+  font-weight: 300;
+  color: #1A1A17;
+  line-height: 1;
+}
+
+.ph-row-title {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #1A1A17;
+  line-height: 1.3;
+}
+
+.ph-row-detail {
+  font-size: 9.5px;
+  color: #9B9B97;
+  margin-top: 1px;
+}
+
+.ph-home {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 4px;
+  background: rgba(26,26,23,0.22);
+  border-radius: 100px;
+}
+
+/* ── DIVIDER ────────────────────────────────────────────── */
+.divider {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+.divider hr {
+  border: none;
+  border-top: 1px solid var(--border-2);
+}
+
+/* ── FEATURE SECTIONS ───────────────────────────────────── */
+.section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 88px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.section.flip { direction: rtl; }
+.section.flip > * { direction: ltr; }
+
+.section-eyebrow {
+  font-family: var(--f-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: var(--f-display);
+  font-size: clamp(34px, 3.2vw, 48px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 20px;
+}
+
+h2 em { font-style: italic; }
+
+.section-body {
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--ink-2);
+  max-width: 40ch;
+}
+
+/* STATUS PILLS ILLUSTRATION */
+.pills-stage {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pill-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border-2);
+}
+
+.pill-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pill-label {
+  font-family: var(--f-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  flex: 1;
+}
+
+.pill-detail {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* BLOB ILLUSTRATION */
+.blob-stage {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blob-ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.blob-core {
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, var(--accent), var(--sage));
+  filter: blur(18px);
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+.blob-sat {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  filter: blur(11px);
+}
+
+.blob-s1 {
+  width: 64px; height: 64px;
+  margin: -32px 0 0 -32px;
+  background: var(--sage);
+  animation: orbit1 4.8s linear infinite;
+}
+
+.blob-s2 {
+  width: 50px; height: 50px;
+  margin: -25px 0 0 -25px;
+  background: #C47A6A;
+  opacity: 0.82;
+  animation: orbit2 6.2s linear infinite;
+}
+
+.blob-s3 {
+  width: 42px; height: 42px;
+  margin: -21px 0 0 -21px;
+  background: var(--accent);
+  opacity: 0.74;
+  animation: orbit3 8.1s linear infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.13); }
+}
+@keyframes orbit1 {
+  from { transform: rotate(0deg)    translateX(62px); }
+  to   { transform: rotate(360deg)  translateX(62px); }
+}
+@keyframes orbit2 {
+  from { transform: rotate(120deg)  translateX(54px); }
+  to   { transform: rotate(480deg)  translateX(54px); }
+}
+@keyframes orbit3 {
+  from { transform: rotate(240deg)  translateX(70px); }
+  to   { transform: rotate(600deg)  translateX(70px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob-core, .blob-sat { animation: none; }
+  .blob-s1 { transform: translateX(62px); }
+  .blob-s2 { transform: rotate(120deg) translateX(54px); }
+  .blob-s3 { transform: rotate(240deg) translateX(70px); }
+}
+
+/* PARTNER ILLUSTRATION */
+.partner-stage {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+}
+
+.partner-heads {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 28px;
+}
+
+.partner-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.partner-dash {
+  flex: 1;
+  max-width: 60px;
+  border-top: 2px dashed var(--border);
+}
+
+.partner-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.p-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--surface);
+  border-radius: 11px;
+  border: 1px solid var(--border-2);
+}
+
+.p-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.p-chip-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.p-chip-who {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--border-2);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  max-width: 1120px;
+  margin: 40px auto 0;
+}
+
+.footer-brand {
+  font-family: var(--f-display);
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 13px;
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 0.12s;
+}
+.footer-links a:hover { color: var(--ink); }
+
+.footer-copy {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* ── REVEAL ─────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 860px) {
+  nav { padding: 0 24px; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 52px 24px 56px;
+    min-height: auto;
+    gap: 48px;
+  }
+
+  .phone { width: 240px; height: 492px; }
+
+  .section {
+    grid-template-columns: 1fr;
+    padding: 56px 24px;
+    gap: 40px;
+  }
+  .section.flip { direction: ltr; }
+
+  .divider { padding: 0 24px; }
+
+  footer { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Reality Check</a>
+  <a class="nav-cta" href="#" aria-label="Download on the App Store">Download</a>
+</nav>
+
+<main>
+
+  <!-- ── HERO ───────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-text reveal">
+      <p class="eyebrow">For iPhone</p>
+      <h1>Your weekend,<br>before it <em>happens.</em></h1>
+      <p class="hero-sub">Reality Check shows you the shape of your weekend before it starts — what's coming, how full it feels, and where there's room to breathe.</p>
+      <a class="store-btn" href="#" aria-label="Download on the App Store">
+        <span class="store-btn-apple" aria-hidden="true">&#xf8ff;</span>
+        <span class="store-btn-text">
+          <span class="store-btn-label">Download on the</span>
+          <span class="store-btn-name">App Store</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="reveal" aria-hidden="true">
+      <div class="phone">
+        <div class="ph-notch"></div>
+        <div class="ph-screen">
+
+          <p class="ph-nav">Reality Check</p>
+
+          <div class="ph-card">
+            <span class="ph-pill">Free</span>
+            <p class="ph-headline">Clear skies ahead</p>
+            <p class="ph-sub">This weekend · 2 days away</p>
+            <div class="ph-event">
+              <div class="ph-bar"></div>
+              <div>
+                <p class="ph-event-name">Morning run</p>
+                <p class="ph-event-time">Sat · 8:00 am</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="ph-section">Upcoming</p>
+
+          <div class="ph-row">
+            <div class="ph-date">
+              <p class="ph-month">Oct</p>
+              <p class="ph-day-n">18</p>
+            </div>
+            <div>
+              <p class="ph-row-title">Dinner with Marta</p>
+              <p class="ph-row-detail">7:30 pm · Koszyki</p>
+            </div>
+          </div>
+          <div class="ph-row">
+            <div class="ph-date">
+              <p class="ph-month">Oct</p>
+              <p class="ph-day-n">19</p>
+            </div>
+            <div>
+              <p class="ph-row-title">Farmers market</p>
+              <p class="ph-row-detail">10:00 am</p>
+            </div>
+          </div>
+          <div class="ph-row">
+            <div class="ph-date">
+              <p class="ph-month">Oct</p>
+              <p class="ph-day-n">24</p>
+            </div>
+            <div>
+              <p class="ph-row-title">Concert — Norah Jones</p>
+              <p class="ph-row-detail">8:00 pm · Stodoła</p>
+            </div>
+          </div>
+          <div class="ph-row">
+            <div class="ph-date">
+              <p class="ph-month">Nov</p>
+              <p class="ph-day-n">2</p>
+            </div>
+            <div>
+              <p class="ph-row-title">Weekend hike</p>
+              <p class="ph-row-detail">Sat · all day</p>
+            </div>
+          </div>
+
+        </div>
+        <div class="ph-home"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><hr></div>
+
+  <!-- ── WEEKEND STATUS ─────────────────────────────── -->
+  <section class="section reveal">
+    <div class="section-text">
+      <p class="section-eyebrow">Weekend at a glance</p>
+      <h2>Know if it's <em>free</em><br>or full before Friday.</h2>
+      <p class="section-body">A single status — Free, Light, Busy, or Packed — tells you how your weekend is shaping up. No counting events, no digging through a calendar. Just a clear read, right from the home screen.</p>
+    </div>
+    <div class="pills-stage" aria-label="Status examples: Free, Light, Busy, Packed">
+      <div class="pill-row">
+        <div class="pill-dot" style="background:#7A8C75;"></div>
+        <span class="pill-label">Free</span>
+        <span class="pill-detail">Nothing planned</span>
+      </div>
+      <div class="pill-row">
+        <div class="pill-dot" style="background:#9EAA6A;"></div>
+        <span class="pill-label">Light</span>
+        <span class="pill-detail">1–2 events</span>
+      </div>
+      <div class="pill-row">
+        <div class="pill-dot" style="background:#B5825A;"></div>
+        <span class="pill-label">Busy</span>
+        <span class="pill-detail">3–4 events</span>
+      </div>
+      <div class="pill-row">
+        <div class="pill-dot" style="background:#A05A3A;"></div>
+        <span class="pill-label">Packed</span>
+        <span class="pill-detail">5 or more events</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><hr></div>
+
+  <!-- ── VOICE INPUT ────────────────────────────────── -->
+  <section class="section flip reveal">
+    <div class="section-text">
+      <p class="section-eyebrow">Just say it</p>
+      <h2>Add events the way<br>you <em>think</em> of them.</h2>
+      <p class="section-body">Tap the mic and describe your plan — "dinner with friends Saturday at 8" — and Reality Check parses it into a structured event. No forms, no dropdowns. Your calendar grows as naturally as you talk.</p>
+    </div>
+    <div class="blob-stage" aria-hidden="true">
+      <div class="blob-ring">
+        <div class="blob-core"></div>
+        <div class="blob-sat blob-s1"></div>
+        <div class="blob-sat blob-s2"></div>
+        <div class="blob-sat blob-s3"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><hr></div>
+
+  <!-- ── PARTNER ────────────────────────────────────── -->
+  <section class="section reveal">
+    <div class="section-text">
+      <p class="section-eyebrow">Plan together</p>
+      <h2>See your weekend through <em>both</em> your eyes.</h2>
+      <p class="section-body">Connect with a partner and share your plans. You'll both see what's coming, where you overlap, and where there's space. Planning together shouldn't feel like a logistics exercise.</p>
+    </div>
+    <div class="partner-stage" aria-label="Partner sharing illustration">
+      <div class="partner-heads">
+        <div class="partner-avatar" aria-hidden="true">🧑‍💻</div>
+        <div class="partner-dash"></div>
+        <div class="partner-avatar" aria-hidden="true">👩‍🎨</div>
+      </div>
+      <div class="partner-chips">
+        <div class="p-chip">
+          <div class="p-chip-dot" style="background:#B5825A;"></div>
+          <span class="p-chip-name">Dinner with friends</span>
+          <span class="p-chip-who">Both · Sat</span>
+        </div>
+        <div class="p-chip">
+          <div class="p-chip-dot" style="background:#7A8C75;"></div>
+          <span class="p-chip-name">Morning run</span>
+          <span class="p-chip-who">You · Sat</span>
+        </div>
+        <div class="p-chip">
+          <div class="p-chip-dot" style="background:#9EAA6A;"></div>
+          <span class="p-chip-name">Yoga class</span>
+          <span class="p-chip-who">Partner · Sun</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="footer-brand">Reality Check by Shoshin</span>
+  <div class="footer-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="mailto:piotr@shoshin.pm">Support</a>
+  </div>
+  <p class="footer-copy">© 2026 Shoshin / Piotr Nowicki</p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

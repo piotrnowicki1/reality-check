@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Reality Check</title>
+<meta name="description" content="Privacy policy for the Reality Check iOS app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap">
+<style>
+:root {
+  --bg:        #FAFAF8;
+  --bg-2:      #F2EDE5;
+  --surface:   #FFFFFF;
+  --ink:       #1A1A17;
+  --ink-2:     #5C5C57;
+  --ink-3:     #9A9A94;
+  --accent:    #B5825A;
+  --sage:      #7A8C75;
+  --border:    #E2DDD5;
+  --border-2:  #EDE9E2;
+  --f-display: 'Cormorant Garamond', Georgia, serif;
+  --f-body:    'DM Sans', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:       #1A1A17;
+    --bg-2:     #242420;
+    --surface:  #2C2C28;
+    --ink:      #F0EFE9;
+    --ink-2:    #9A9A94;
+    --ink-3:    #5C5C57;
+    --accent:   #C9A07E;
+    --sage:     #8FA389;
+    --border:   #333330;
+    --border-2: #2A2A27;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:       #1A1A17;
+  --bg-2:     #242420;
+  --surface:  #2C2C28;
+  --ink:      #F0EFE9;
+  --ink-2:    #9A9A94;
+  --ink-3:    #5C5C57;
+  --accent:   #C9A07E;
+  --sage:     #8FA389;
+  --border:   #333330;
+  --border-2: #2A2A27;
+}
+
+:root[data-theme="light"] {
+  --bg:        #FAFAF8;
+  --bg-2:      #F2EDE5;
+  --surface:   #FFFFFF;
+  --ink:       #1A1A17;
+  --ink-2:     #5C5C57;
+  --ink-3:     #9A9A94;
+  --accent:    #B5825A;
+  --sage:      #7A8C75;
+  --border:    #E2DDD5;
+  --border-2:  #EDE9E2;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 2px; }
+a:hover { text-decoration-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-2);
+  padding: 0 48px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--f-display);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-back {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-3);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.12s;
+}
+.nav-back:hover { color: var(--ink); text-decoration: none; }
+
+/* DOCUMENT */
+.wrap {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 64px 48px 96px;
+}
+
+.doc-header {
+  padding-bottom: 44px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+
+.app-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-family: var(--f-display);
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* INTRO CALLOUT */
+.intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-bottom: 48px;
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+.intro strong { color: var(--ink); font-weight: 500; }
+
+/* SECTIONS */
+section {
+  margin-bottom: 44px;
+  padding-left: 20px;
+  border-left: 2px solid var(--accent);
+}
+
+section h2 {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  font-family: var(--f-body);
+}
+
+section h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 20px 0 6px;
+}
+section h3:first-of-type { margin-top: 0; }
+
+p {
+  font-size: 15px;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+  line-height: 1.72;
+}
+p:last-child { margin-bottom: 0; }
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 12px;
+}
+
+ul li {
+  font-size: 15px;
+  color: var(--ink-2);
+  padding: 5px 0 5px 20px;
+  position: relative;
+  border-bottom: 1px solid var(--border-2);
+  line-height: 1.65;
+}
+ul li:last-child { border-bottom: none; }
+
+ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+ul li strong { color: var(--ink); font-weight: 500; }
+
+/* THIRD-PARTY TABLE */
+.table-wrap { overflow-x: auto; margin: 8px 0 12px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+td {
+  padding: 10px 12px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--border-2);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
+
+/* BADGE */
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sage);
+  background: color-mix(in srgb, var(--sage) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sage) 25%, transparent);
+  border-radius: 4px;
+  padding: 2px 6px;
+  vertical-align: middle;
+}
+
+/* FOOTER */
+.doc-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 56px;
+  padding-top: 28px;
+  font-size: 13px;
+  color: var(--ink-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.doc-footer a { color: var(--ink-2); font-size: 13px; }
+
+@media (max-width: 600px) {
+  nav { padding: 0 20px; }
+  .wrap { padding: 40px 20px 72px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Reality Check</a>
+  <a class="nav-back" href="index.html">← Back</a>
+</nav>
+
+<div class="wrap">
+
+  <header class="doc-header">
+    <p class="app-label">Reality Check</p>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: August 11, 2026 &nbsp;·&nbsp; Version 1.0</p>
+  </header>
+
+  <div class="intro">
+    <strong>The short version:</strong> Reality Check is a personal weekend planning app. You create an account, add events, and optionally sync with your calendars or share plans with a partner. We store only what's necessary to make the app work, we don't sell your data, and you can delete everything at any time.
+  </div>
+
+  <section>
+    <h2>Who we are</h2>
+    <p>Reality Check is developed and operated by Piotr Nowicki, trading as Shoshin. You can reach us at <a href="mailto:piotr@shoshin.pm">piotr@shoshin.pm</a>.</p>
+  </section>
+
+  <section>
+    <h2>What we collect and why</h2>
+
+    <h3>Account information</h3>
+    <p>When you sign up, we collect your email address and a hashed password. We use this to authenticate you and associate your events with your account. We never store passwords in plain text.</p>
+
+    <h3>Events</h3>
+    <p>Events you create — including title, dates, location, people, and notes — are stored in our cloud database so they sync across your devices and to any connected partner. This is the core function of the app.</p>
+
+    <h3>Voice input</h3>
+    <p>When you use the voice input feature, your speech is transcribed on-device by Apple's Speech Recognition framework. The resulting text (not the audio) is then sent to the Anthropic API so Claude can parse it into a structured event. The audio never leaves your device.</p>
+
+    <h3>AI event parsing</h3>
+    <p>When you describe an event in natural language — by voice or by typing — the text is sent to Anthropic's API to extract the event title, dates, people, and location. Anthropic processes this text according to their <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>. We do not send any personal identifying information alongside the text.</p>
+
+    <h3>Calendar access</h3>
+    <p>If you enable Apple Calendar sync, we request read and write access to your calendars to push and pull events. Calendar data stays on your device and in Apple's systems — it is not uploaded to our servers.</p>
+    <p>If you connect Google Calendar, we request OAuth access via Google's API. Google processes this access according to their <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>. We store only the Google access token, not your calendar contents.</p>
+
+    <h3>Partner sharing</h3>
+    <p>If you use the Together feature to share plans with a partner, we store an invite code and a record of the connection in our database. Your partner can see the events you have synced to the cloud. You can disconnect at any time from Settings.</p>
+
+    <h3>Biometric authentication</h3>
+    <p><span class="badge">On-device</span>&nbsp; Face ID and Touch ID are handled entirely by Apple's frameworks on your device. We never receive, store, or transmit any biometric data.</p>
+  </section>
+
+  <section>
+    <h2>Third-party services</h2>
+    <p>The following third parties process data as part of the app's operation:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Purpose</th>
+            <th>What they receive</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Supabase</td>
+            <td>Database &amp; authentication</td>
+            <td>Email, hashed password, events, partner pairs</td>
+          </tr>
+          <tr>
+            <td>Anthropic</td>
+            <td>AI event parsing</td>
+            <td>Event description text you provide</td>
+          </tr>
+          <tr>
+            <td>Google</td>
+            <td>Calendar sync (optional)</td>
+            <td>OAuth token; Google reads/writes your calendar directly</td>
+          </tr>
+          <tr>
+            <td>Apple</td>
+            <td>Speech recognition, calendar, Face ID</td>
+            <td>Handled on-device per Apple's privacy policy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We do not use advertising networks, analytics SDKs, or tracking pixels of any kind.</p>
+  </section>
+
+  <section>
+    <h2>Data storage and security</h2>
+    <p>Your account data and events are stored in Supabase, hosted on AWS infrastructure in the EU. Data is encrypted in transit (TLS) and at rest. We use Supabase Row Level Security so your data is only readable by your own authenticated session.</p>
+    <p>Your Anthropic API key is embedded in the app at build time and is never transmitted to our servers or stored on your device.</p>
+  </section>
+
+  <section>
+    <h2>Your rights</h2>
+    <ul>
+      <li><strong>Access</strong> — you can see all your events within the app at any time.</li>
+      <li><strong>Correction</strong> — you can edit or delete individual events at any time.</li>
+      <li><strong>Deletion</strong> — use Settings → Delete Account in the app to permanently delete your account and all data. You can also email <a href="mailto:piotr@shoshin.pm">piotr@shoshin.pm</a> and we will process it within 30 days.</li>
+      <li><strong>Portability</strong> — your events are plain structured data. Contact us if you want an export.</li>
+      <li><strong>Withdrawal of consent</strong> — you can revoke calendar access at any time in iOS Settings → Privacy → Calendars. You can disconnect Google Calendar and partner sharing within the app.</li>
+    </ul>
+    <p>If you are in the EU, you have rights under the GDPR including the right to lodge a complaint with your local supervisory authority.</p>
+  </section>
+
+  <section>
+    <h2>Children</h2>
+    <p>Reality Check is not directed at children under 13. We do not knowingly collect data from anyone under 13. If you believe a child has created an account, please contact us and we will delete it promptly.</p>
+  </section>
+
+  <section>
+    <h2>Changes to this policy</h2>
+    <p>If we make material changes, we will update the effective date at the top of this page and notify you via email or an in-app notice. Continued use of the app after changes take effect constitutes acceptance of the updated policy.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Questions or requests about your data:<br>
+    <a href="mailto:piotr@shoshin.pm">piotr@shoshin.pm</a></p>
+  </section>
+
+  <footer class="doc-footer">
+    <span>© 2026 Shoshin / Piotr Nowicki</span>
+    <a href="mailto:piotr@shoshin.pm">piotr@shoshin.pm</a>
+    <a href="index.html">← Back to Reality Check</a>
+  </footer>
+
+</div>
+
+</body>
+</html>
