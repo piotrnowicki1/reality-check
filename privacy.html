@@ -306,7 +306,7 @@ td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
   <header class="doc-header">
     <p class="app-label">Reality Check</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: August 11, 2026 &nbsp;·&nbsp; Version 1.0</p>
+    <p class="meta">Effective date: November 30, 2026 &nbsp;·&nbsp; Version 1.1</p>
   </header>
 
   <div class="intro">
@@ -322,23 +322,23 @@ td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
     <h2>What we collect and why</h2>
 
     <h3>Account information</h3>
-    <p>When you sign up, we collect your email address and a hashed password. We use this to authenticate you and associate your events with your account. We never store passwords in plain text.</p>
+    <p>When you sign up, we collect your name, email address and a hashed password. We use these to set up your account, sign you in and associate your events with you. We never store passwords in plain text.</p>
 
     <h3>Events</h3>
-    <p>Events you create — including title, dates, location, people, and notes — are stored in our cloud database so they sync across your devices and to any connected partner. This is the core function of the app.</p>
+    <p>Events you create — including title, dates, location, people, and notes — are stored in our cloud database so they sync across your devices and can be seen by a partner you connect with. This is the core function of the app.</p>
 
     <h3>Voice input</h3>
-    <p>When you use the voice input feature, your speech is transcribed on-device by Apple's Speech Recognition framework. The resulting text (not the audio) is then sent to the Anthropic API so Claude can parse it into a structured event. The audio never leaves your device.</p>
+    <p>Voice input uses Apple's speech recognition. Your speech is transcribed on your device when your device and language support it. Otherwise, the audio is sent to Apple to be transcribed, under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>. We never receive or store the audio. The resulting text is handled as described under AI event parsing.</p>
 
     <h3>AI event parsing</h3>
-    <p>When you describe an event in natural language — by voice or by typing — the text is sent to Anthropic's API to extract the event title, dates, people, and location. Anthropic processes this text according to their <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>. We do not send any personal identifying information alongside the text.</p>
+    <p>AI event parsing is off until you allow it in the app. When it is on, the text you type or dictate to describe an event is sent through our server (hosted by Supabase) to Anthropic's API, which extracts the title, dates, times, people and location. That text includes any names, places or other details you put in it. We don't send your email address or your other events with it. Anthropic processes the text according to their <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>. You can turn AI event parsing off at any time in Settings and add events by hand.</p>
 
     <h3>Calendar access</h3>
-    <p>If you enable Apple Calendar sync, we request read and write access to your calendars to push and pull events. Calendar data stays on your device and in Apple's systems — it is not uploaded to our servers.</p>
-    <p>If you connect Google Calendar, we request OAuth access via Google's API. Google processes this access according to their <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>. We store only the Google access token, not your calendar contents.</p>
+    <p>If you enable Apple Calendar sync, we request read and write access to your calendars. The app uses a dedicated “Reality Check” calendar: your events are written to it, and events you add or change in that calendar are copied into the app. Events added there are saved to your account like any other event, so a connected partner can see them. Events in your other calendars are not uploaded to our servers.</p>
+    <p>If you connect Google Calendar, we request OAuth access via Google's API. Google processes this access according to their <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>. Your events are written to your Google Calendar, and changes made there to those events are copied back into the app. To find those changes, the app reads your calendar on your device; your other Google events are not uploaded to our servers. Google sign-in tokens are stored on your device.</p>
 
     <h3>Partner sharing</h3>
-    <p>If you use the Together feature to share plans with a partner, we store an invite code and a record of the connection in our database. Your partner can see the events you have synced to the cloud. You can disconnect at any time from Settings.</p>
+    <p>If you use the Together feature to share plans with a partner, we store an invite code and a record of the connection in our database. Your partner can view, but not change, the events saved to your account, and you can view theirs. You can disconnect at any time from Settings, which ends that access.</p>
 
     <h3>Biometric authentication</h3>
     <p><span class="badge">On-device</span>&nbsp; Face ID and Touch ID are handled entirely by Apple's frameworks on your device. We never receive, store, or transmit any biometric data.</p>
@@ -360,22 +360,22 @@ td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
           <tr>
             <td>Supabase</td>
             <td>Database &amp; authentication</td>
-            <td>Email, hashed password, events, partner pairs</td>
+            <td>Name, email, hashed password, events, partner pairs, and event text on its way to Anthropic</td>
           </tr>
           <tr>
             <td>Anthropic</td>
             <td>AI event parsing</td>
-            <td>Event description text you provide</td>
+            <td>Event description text you provide, only if you allow AI parsing</td>
           </tr>
           <tr>
             <td>Google</td>
             <td>Calendar sync (optional)</td>
-            <td>OAuth token; Google reads/writes your calendar directly</td>
+            <td>Sign-in details and the events synced to your Google Calendar</td>
           </tr>
           <tr>
             <td>Apple</td>
             <td>Speech recognition, calendar, Face ID</td>
-            <td>Handled on-device per Apple's privacy policy</td>
+            <td>Speech audio if it can’t be transcribed on your device, and events synced to your Apple Calendar. Face ID stays on your device</td>
           </tr>
         </tbody>
       </table>
@@ -385,8 +385,8 @@ td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
 
   <section>
     <h2>Data storage and security</h2>
-    <p>Your account data and events are stored in Supabase, hosted on AWS infrastructure in the EU. Data is encrypted in transit (TLS) and at rest. We use Supabase Row Level Security so your data is only readable by your own authenticated session.</p>
-    <p>Your Anthropic API key is embedded in the app at build time and is never transmitted to our servers or stored on your device.</p>
+    <p>Your account data and events are stored in Supabase, hosted on AWS infrastructure in the EU. Data is encrypted in transit (TLS) and at rest. We use Supabase Row Level Security so your events are readable only by you and, while you are connected, your partner.</p>
+    <p>The key used to call Anthropic is kept on our server and is not included in the app.</p>
   </section>
 
   <section>
@@ -396,7 +396,7 @@ td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
       <li><strong>Correction</strong> — you can edit or delete individual events at any time.</li>
       <li><strong>Deletion</strong> — use Settings → Delete Account in the app to permanently delete your account and all data. You can also email <a href="mailto:piotr@shoshin.pm">piotr@shoshin.pm</a> and we will process it within 30 days.</li>
       <li><strong>Portability</strong> — your events are plain structured data. Contact us if you want an export.</li>
-      <li><strong>Withdrawal of consent</strong> — you can revoke calendar access at any time in iOS Settings → Privacy → Calendars. You can disconnect Google Calendar and partner sharing within the app.</li>
+      <li><strong>Withdrawal of consent</strong> — you can revoke calendar access at any time in iOS Settings → Privacy → Calendars. You can turn off AI event parsing, and disconnect Google Calendar and partner sharing, within the app.</li>
     </ul>
     <p>If you are in the EU, you have rights under the GDPR including the right to lodge a complaint with your local supervisory authority.</p>
   </section>
